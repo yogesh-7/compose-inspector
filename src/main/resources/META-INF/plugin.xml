@@ -1,0 +1,134 @@
+<idea-plugin>
+    <id>com.composeinspector.compose-inspector</id>
+    <name>Compose Inspector</name>
+    <vendor url="https://github.com/yogesh-7/compose-inspector">Compose Inspector</vendor>
+
+    <description><![CDATA[
+        <h2>Compose Inspector</h2>
+        <p>Static analysis for scalable Jetpack Compose codebases.</p>
+        <p><em>Detect Compose code smells before they become architecture problems.</em></p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.kotlin</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- ==================== Modifier Inspections ==================== -->
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeModifierOrderInspection"
+                displayName="Incorrect modifier ordering"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.modifier.ModifierOrderInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeDuplicateModifierInspection"
+                displayName="Duplicate modifiers in chain"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.modifier.DuplicateModifierInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeConflictingModifierInspection"
+                displayName="Conflicting modifiers in chain"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.modifier.ConflictingModifierInspection"/>
+
+        <!-- ==================== Stability Inspections ==================== -->
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeMutableCollectionParamInspection"
+                displayName="Mutable collection passed to composable"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.stability.MutableCollectionParamInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeUnrememberedObjectInspection"
+                displayName="Expensive object not wrapped with remember"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.stability.UnrememberedObjectInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeUnstableLambdaInspection"
+                displayName="Potentially unstable lambda parameter"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.stability.UnstableLambdaInspection"/>
+
+        <!-- ==================== Complexity Inspections ==================== -->
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeComposableComplexityInspection"
+                displayName="Composable function is too complex"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.complexity.ComposableComplexityInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeExcessiveParametersInspection"
+                displayName="Composable has too many parameters"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.complexity.ExcessiveParametersInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeDeepNestingInspection"
+                displayName="Deeply nested composable calls"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.complexity.DeepNestingInspection"/>
+
+        <!-- ==================== Tool Window ==================== -->
+
+        <toolWindow
+                id="Compose Inspector"
+                anchor="bottom"
+                secondary="false"
+                icon="AllIcons.Toolwindows.ToolWindowInspection"
+                factoryClass="com.composeinspector.ui.ComposeInspectorToolWindowFactory"/>
+
+        <!-- ==================== Settings ==================== -->
+
+        <projectService
+                serviceImplementation="com.composeinspector.config.PluginSettings"/>
+
+    </extensions>
+
+    <!-- Declare compatibility with both K1 and K2 Kotlin compiler modes -->
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true" />
+    </extensions>
+
+</idea-plugin>
