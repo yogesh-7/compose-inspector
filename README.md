@@ -5,7 +5,7 @@
 # Compose Inspector
 
 **Static analysis for Jetpack Compose, right inside Android Studio and IntelliJ IDEA.**
-Catch modifier, stability and complexity smells before they reach code review.
+Catch modifier, stability, performance and complexity smells before they reach code review.
 
 [![JetBrains Marketplace](https://img.shields.io/badge/JetBrains%20Marketplace-Compose%20Inspector-000000?logo=jetbrains)](https://plugins.jetbrains.com/plugin/31839)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white)
@@ -29,8 +29,11 @@ fun ModifierOrderSmell() {
 | Group | Inspections | Quick fixes |
 | --- | --- | --- |
 | **Modifiers** | Incorrect ordering · Duplicate modifiers · Conflicting modifiers (e.g. `fillMaxWidth()` + `width()`) | Reorder · Remove duplicate or conflicting modifier |
-| **Stability** | Mutable collection passed to a composable · Expensive object not wrapped in `remember` · Potentially unstable lambda parameter | Wrap in `remember { }` · Switch to an immutable collection |
+| **Stability** | Mutable collection passed to a composable · Expensive object not wrapped in `remember` · Callback lambda (`onClick`, …) reading mutable state, passed to a non-inline composable | Wrap in `remember(keys) { }` · Switch to a read-only collection |
+| **Performance** | Lazy `items` without `key` / `contentType`, or keyed on index / `hashCode()` · Per-item work in lazy items (`indexOf`, `CompositionLocal` reads, flow collection, effects, `BoxWithConstraints`) · Animated value read in composition instead of `graphicsLayer { }` / `offset { }` · `remember { }` reading parameters without keys · `derivedStateOf { list.size }` and `produceState` + `snapshotFlow` · Repeated `LaunchedEffect`s, empty `onDispose { }`, `Handler.postDelayed` / `Timer` · `Modifier.composed` and `onGloballyPositioned` | Add `remember` keys |
 | **Complexity** | Composable over 100 lines · More than 8 parameters · Nesting deeper than 5 levels (all configurable) | – |
+
+The performance rules follow the [`jetpack-compose-performance`](https://github.com/android/skills/tree/main/jetpack-compose/jetpack-compose-performance) skill in [android/skills](https://github.com/android/skills), including its scope guards: key rules apply only to lazy containers, and nothing suggests `@Stable`, `@Immutable` or `ImmutableList`.
 
 All inspections live under **Settings → Editor → Inspections → Kotlin → Compose Inspector**, where you can turn each one on or off. A **Compose Inspector** tool window shows a dashboard of the current file.
 

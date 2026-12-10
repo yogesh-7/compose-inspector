@@ -110,6 +110,78 @@
                 level="WEAK WARNING"
                 implementationClass="com.composeinspector.inspections.complexity.DeepNestingInspection"/>
 
+        <!-- ==================== Performance Inspections (android/skills jetpack-compose-performance) ==================== -->
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeLazyItemKeysInspection"
+                displayName="Lazy items without key or contentType"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.performance.LazyItemKeysInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeLazyItemContentInspection"
+                displayName="Per-item work inside lazy layout items"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.performance.LazyItemContentInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeAnimatedValueInCompositionInspection"
+                displayName="Animated value read in composition"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.performance.AnimatedValueInCompositionInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeRememberMissingKeysInspection"
+                displayName="remember reads parameters without keys"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.composeinspector.inspections.performance.RememberMissingKeysInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeStateDerivationInspection"
+                displayName="Wasteful state derivation"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.performance.StateDerivationInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeEffectUsageInspection"
+                displayName="Side-effect API misuse"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.performance.EffectUsageInspection"/>
+
+        <localInspection
+                language="kotlin"
+                shortName="ComposeLegacyModifierApiInspection"
+                displayName="Modifier.composed or onGloballyPositioned"
+                groupPath="Kotlin"
+                groupName="Compose Inspector"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.composeinspector.inspections.performance.LegacyModifierApiInspection"/>
+
         <!-- ==================== Tool Window ==================== -->
 
         <toolWindow

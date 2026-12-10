@@ -31,7 +31,7 @@ class MutableCollectionParamInspection : LocalInspectionTool() {
             holder.registerProblem(
                 expression,
                 "Passing mutable collections may cause unstable recompositions. " +
-                        "Use immutable collections (listOf, persistentListOf) instead.",
+                        "Use read-only collections (listOf, setOf, mapOf) instead.",
                 ReplaceWithImmutableCollectionQuickFix()
             )
         }

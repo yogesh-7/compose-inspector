@@ -1,14 +1,21 @@
 package com.example.sample
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
@@ -82,8 +89,10 @@ fun UnstableLambdaSmell() {
     val count = remember { mutableStateOf(0) }
 
     ChildComposable(
-        onClick = { count.value++ }  // ← WEAK WARNING: captures mutable state
+        onClick = { count.value++ }  // ← WEAK WARNING: callback captures mutable state
     )
+
+    Column { Text("Count: ${count.value}") }  // ✅ no warning: Column is inline, content is composable
 }
 
 @Composable
@@ -189,4 +198,73 @@ fun DeepNestingSmell() {              // ← WEAK WARNING: nesting depth 7
             }
         }
     }
+}
+
+// ─── 10. LAZY ITEM KEYS SMELL ───────────────────────────────
+// ⚠️ items() without key / contentType, unstable keys
+@Composable
+fun LazyKeysSmell(posts: List<Post>) {
+    LazyColumn {
+        items(posts) { PostRow(it) }                                   // ← WARNING: no key or contentType
+        items(posts, key = { it.hashCode() }, contentType = { 0 }) {   // ← WARNING: hashCode() key
+            PostRow(it)
+        }
+        items(posts, key = { it.id }, contentType = { it.type }) {     // ✅
+            PostRow(it)
+        }
+    }
+}
+
+// ─── 11. LAZY ITEM CONTENT SMELL ────────────────────────────
+// ⚠️ Work that runs once per item, or fires for pre-fetched items
+@Composable
+fun LazyItemContentSmell(posts: List<Post>) {
+    LazyColumn {
+        items(posts, key = { it.id }, contentType = { it.type }) { post ->
+            val index = posts.indexOf(post)           // ← WEAK WARNING: use itemsIndexed
+            val context = LocalContext.current        // ← WEAK WARNING: read once in the parent
+            LaunchedEffect(post.id) { logImpression(post) }  // ← WEAK WARNING: pre-fetch impressions
+            PostRow(post)
+        }
+    }
+}
+
+// ─── 12. ANIMATED VALUE IN COMPOSITION SMELL ────────────────
+// ⚠️ Recomposes on every animation frame
+@Composable
+fun AnimatedValueSmell(visible: Boolean) {
+    val alpha by animateFloatAsState(if (visible) 1f else 0f)
+    Box(Modifier.alpha(alpha))                         // ← WARNING: use graphicsLayer { this.alpha = alpha }
+    Box(Modifier.graphicsLayer { this.alpha = alpha }) // ✅
+}
+
+// ─── 13. REMEMBER WITHOUT KEYS SMELL ────────────────────────
+// ⚠️ Keeps the first value when the parameter changes
+@Composable
+fun RememberKeysSmell(timestamp: Long) {
+    val label = remember { formatDate(timestamp) }     // ← WARNING: 💡 Add keys: remember(timestamp)
+    Text(label)
+}
+
+// ─── 14. STATE DERIVATION SMELL ─────────────────────────────
+@Composable
+fun StateDerivationSmell(posts: List<Post>) {
+    val count by remember { derivedStateOf { posts.size } }  // ← WEAK WARNING: read posts.size directly
+    Text("$count posts")
+}
+
+// ─── 15. EFFECT USAGE SMELL ─────────────────────────────────
+@Composable
+fun EffectUsageSmell() {
+    LaunchedEffect(Unit) { loadProfile() }
+    LaunchedEffect(Unit) { loadFeed() }          // ← WEAK WARNING: combine with the one above
+    DisposableEffect(Unit) {                     // ← WEAK WARNING: empty onDispose, use SideEffect
+        logScreenView()
+        onDispose { }
+    }
+}
+
+// ─── 16. LEGACY MODIFIER API SMELL ──────────────────────────
+fun Modifier.highlight(): Modifier = composed {  // ← WEAK WARNING: migrate to Modifier.Node
+    background(Color.Yellow)
 }

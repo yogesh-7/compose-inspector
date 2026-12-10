@@ -41,13 +41,15 @@ intellijPlatform {
             <ul>
                 <li><b>Modifier Smell Detector</b> — Detects problematic modifier chains, ordering issues, conflicts, and duplicates</li>
                 <li><b>Stability Inspector</b> — Flags unstable parameters, mutable collections, and non-remembered expensive objects</li>
+                <li><b>Performance Inspector</b> — Rules from the android/skills jetpack-compose-performance skill: lazy keys and contentType, per-item work in lazy items, animated values read in composition, remember keys, state derivation, effect misuse, Modifier.composed</li>
                 <li><b>Composable Complexity Analyzer</b> — Warns when composables become too large, deeply nested, or have too many parameters</li>
             </ul>
             <br/>
             <h3>Quick Fixes</h3>
             <ul>
                 <li>Reorder modifiers automatically</li>
-                <li>Wrap objects with remember { }</li>
+                <li>Wrap objects with remember(keys) { }</li>
+                <li>Add missing remember keys</li>
                 <li>Replace mutable collections with immutable alternatives</li>
                 <li>Remove conflicting/duplicate modifiers</li>
             </ul>
